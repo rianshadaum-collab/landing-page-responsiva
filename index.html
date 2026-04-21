@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>lacosencantus</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: white;
+  color: #222;
+}
+
+/* HEADER */
+header {
+  background: #fff;
+  padding: 10px;
+  text-align: center;
+  border-bottom: 2px solid gold;
+}
+
+.logo {
+  width: 80px;
+  cursor: pointer;
+}
+
+/* MENU */
+nav {
+  background: #ff4da6;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+/* LINHA DOURADA DECORATIVA */
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 15px 0;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1.5px;
+  background: gold;
+  opacity: 0.7;
+}
+
+.divider span {
+  margin: 0 10px;
+  color: gold;
+  font-size: 16px;
+}
+
+/* BANNER */
+.banner {
+  padding: 35px 15px;
+  text-align: center;
+  background: linear-gradient(135deg, #fff, #ffe6f2);
+}
+
+.banner h1 {
+  color: #d4af37;
+  font-size: 30px;
+  font-family: 'Great Vibes', cursive;
+}
+
+.banner p {
+  font-size: 16px;
+  color: #444;
+}
+
+.banner-container {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  max-width: 320px;
+  margin-top: 15px;
+}
+
+.banner-container img {
+  width: 100%;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* BOTÃO PRINCIPAL */
+.banner-btn {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: gold;
+  border: none;
+  padding: 14px 22px;
+  font-weight: bold;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+/* SEÇÕES */
+.section {
+  padding: 25px 15px;
+  text-align: center;
+}
+
+.section h2 {
+  font-size: 24px;
+  font-family: 'Great Vibes', cursive;
+}
+
+/* CORAÇÃO DOURADO DECORATIVO */
+.heart-divider {
+  text-align: center;
+  color: gold;
+  font-size: 18px;
+  margin: 10px 0;
+}
+
+/* PROVA SOCIAL */
+.stats {
+  background: #fff0f6;
+  padding: 18px;
+  margin: 20px;
+  border-radius: 12px;
+  border: 1px solid #ffd6e7;
+  text-align: center;
+  font-weight: 600;
+  color: #d4af37;
+}
+
+/* FOOTER */
+.footer {
+  background: #ff4da6;
+  color: white;
+  padding: 15px;
+  font-size: 13px;
+  text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <img src="logo.png" class="logo" onclick="voltarInicio()">
+</header>
+
+<nav>
+  <a href="index.html">Início</a>
+  <a href="terco.html">Montar</a>
+  <a href="carrinho.html">Carrinho</a>
+</nav>
+
+<div class="banner">
+  <h1>Monte seu terço com fé e estilo</h1>
+  <p>Personalize do seu jeito e receba em casa</p>
+
+  <div class="banner-container">
+    <img src="https://media.discordapp.net/attachments/1496138227331891282/1496209567162302504/WhatsApp_Image_2026-04-17_at_18.35.15_4.jpeg">
+    <button class="banner-btn" onclick="irParaTerco()">Montar Meu Terço</button>
+  </div>
+</div>
+
+<div class="divider"><span>💛</span></div>
+
+<div class="stats">
+  ✨ +2000 terços personalizados já enviados
+</div>
+
+<div class="divider"><span>💛</span></div>
+
+<div class="section">
+  <h2>Personalizados</h2>
+  <img src="https://media.discordapp.net/attachments/1496138227331891282/1496210441431683103/bb959cf1-f26e-4d10-b037-7ae200c4bf5c.jpg" width="100%">
+</div>
+
+<div class="heart-divider">💛 ✝ 💛</div>
+
+<div class="section">
+  <h2>Terços Prontos</h2>
+  <img src="https://media.discordapp.net/attachments/1496138227331891282/1496210710148153424/6675570c-0c3e-419f-9295-0a0a0744bd54.jpg" width="100%">
+</div>
+
+<div class="divider"><span>💛</span></div>
+
+<div class="section">
+  <h2>Contato</h2>
+  <p>WhatsApp: 87 9645-4478</p>
+  <p>Instagram: @lacosencantus</p>
+</div>
+
+<div class="footer">
+  © 2026 - Laços Encantus
+</div>
+
+<script>
+function voltarInicio() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function irParaTerco() {
+  window.location.href = "terco.html";
+}
+</script>
+
+</body>
+</html>

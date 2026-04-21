@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monte seu Terço</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #fff, #ffe6f2);
+  color: #222;
+}
+
+header {
+  background: #fff;
+  padding: 10px;
+  text-align: center;
+  border-bottom: 2px solid gold;
+}
+
+.logo { width: 80px; cursor: pointer; }
+
+nav {
+  background: #ff4da6;
+  padding: 10px;
+  display: flex;
+  justify-content: space-around;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+h2 {
+  text-align: center;
+  font-family: 'Great Vibes', cursive;
+  font-size: 34px;
+  color: #d4af37;
+  margin-top: 20px;
+}
+
+.box {
+  background: white;
+  padding: 25px;
+  margin: 20px auto;
+  max-width: 520px;
+  border-radius: 15px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.10);
+}
+
+label {
+  font-weight: 500;
+  font-size: 14px;
+  display: block;
+  margin-top: 15px;
+}
+
+.option-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.option {
+  border: 2px solid #eee;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  text-align: center;
+  background: #fff;
+}
+
+.option img {
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+}
+
+.option span {
+  display: block;
+  padding: 8px;
+  font-size: 13px;
+}
+
+.option.selected {
+  border: 2px solid gold;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+
+button {
+  background: gold;
+  border: none;
+  padding: 12px;
+  width: 100%;
+  margin-top: 15px;
+  font-weight: bold;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.secondary-btn {
+  background: #eee;
+}
+
+/* MODAL */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 400px;
+}
+
+.preco-live {
+  text-align: center;
+  font-weight: bold;
+  margin-top: 10px;
+  color: #d4af37;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <img src="logo.png" class="logo" onclick="voltarInicio()">
+</header>
+
+<nav>
+  <a href="index.html">Início</a>
+  <a href="terco.html">Montar</a>
+  <a href="carrinho.html">Carrinho</a>
+</nav>
+
+<h2>Monte o Seu Terço</h2>
+
+<div class="box">
+
+<!-- TIPO -->
+<label>Tipo</label>
+<div class="option-grid">
+  <div class="option" onclick="select('tipo','tradicional',this); atualizarPreco()">
+    <img src="https://via.placeholder.com/300x200?text=Tradicional">
+    <span>Tradicional</span>
+  </div>
+  <div class="option" onclick="select('tipo','personalizado',this); atualizarPreco()">
+    <img src="https://via.placeholder.com/300x200?text=Personalizado">
+    <span>Personalizado</span>
+  </div>
+</div>
+
+<!-- MISTÉRIO -->
+<label>Mistério</label>
+<div class="option-grid">
+  <div class="option" onclick="select('misterio','gozosos',this); atualizarPreco()">
+    <img src="https://via.placeholder.com/300x200?text=Gozosos">
+    <span>Gozosos</span>
+  </div>
+  <div class="option" onclick="select('misterio','dolorosos',this); atualizarPreco()">
+    <img src="https://via.placeholder.com/300x200?text=Dolorosos">
+    <span>Dolorosos</span>
+  </div>
+  <div class="option" onclick="select('misterio','gloriosos',this); atualizarPreco()">
+    <img src="https://via.placeholder.com/300x200?text=Gloriosos">
+    <span>Gloriosos</span>
+  </div>
+  <div class="option" onclick="select('misterio','luminosos',this); atualizarPreco()">
+    <img src="https://via.placeholder.com/300x200?text=Luminosos">
+    <span>Luminosos</span>
+  </div>
+</div>
+
+<!-- COR -->
+<label>Cor</label>
+<div class="option-grid">
+  <div class="option" onclick="select('cor','azul',this); atualizarPreco()">
+    <img src="https://via.placeholder.com/300x200/0000FF/fff?text=Azul">
+    <span>Azul</span>
+  </div>
+  <div class="option" onclick="select('cor','rosa',this); atualizarPreco()">
+    <img src="https://via.placeholder.com/300x200/ff69b4/fff?text=Rosa">
+    <span>Rosa</span>
+  </div>
+</div>
+
+<!-- NOME -->
+<label>Nome (opcional)</label>
+<input id="nome" oninput="atualizarPreco()">
+
+<!-- CAIXAS (RESTAURADO) -->
+<label>Caixa</label>
+<div class="option-grid">
+  <div class="option" onclick="setCaixa(0,this)">
+    <img src="https://via.placeholder.com/300x200?text=Sem+Caixa">
+    <span>Sem Caixa</span>
+  </div>
+
+  <div class="option" onclick="setCaixa(10,this)">
+    <img src="https://via.placeholder.com/300x200?text=Caixa+P">
+    <span>Caixa P (+R$10)</span>
+  </div>
+
+  <div class="option" onclick="setCaixa(20,this)">
+    <img src="https://via.placeholder.com/300x200?text=Caixa+G">
+    <span>Caixa G (+R$20)</span>
+  </div>
+</div>
+
+<button onclick="abrirResumo()">Adicionar ao Carrinho</button>
+<button class="secondary-btn" onclick="window.location.href='carrinho.html'">
+Ver meu carrinho 🛒
+</button>
+
+<div class="preco-live" id="preco">Total: R$ 0</div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <h3>Resumo</h3>
+    <div id="resumo"></div>
+    <button onclick="confirmar()">Confirmar</button>
+    <button onclick="fechar()" class="secondary-btn">Voltar</button>
+  </div>
+</div>
+
+<script>
+
+let selecao = { tipo:'', misterio:'', cor:'' };
+let caixa = 0;
+
+function select(tipo, valor, el) {
+  selecao[tipo] = valor;
+  el.parentElement.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function setCaixa(valor, el) {
+  caixa = valor;
+  el.parentElement.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function calcular() {
+  let base = selecao.tipo === "tradicional" ? 50 : 70;
+  let extra = 0;
+
+  if (selecao.misterio === "dolorosos") extra += 3;
+  if (selecao.misterio === "gloriosos") extra += 3;
+  if (selecao.misterio === "luminosos") extra += 4;
+
+  if (selecao.cor === "rosa") extra += 5;
+
+  if (document.getElementById("nome").value.trim()) extra += 5;
+
+  return base + extra + caixa;
+}
+
+function atualizarPreco(){
+  document.getElementById("preco").innerText = "Total: R$ " + calcular();
+}
+
+function abrirResumo(){
+
+  if(!selecao.tipo || !selecao.misterio || !selecao.cor){
+    alert("Complete tudo");
+    return;
+  }
+
+  document.getElementById("resumo").innerHTML = `
+    Tipo: ${selecao.tipo}<br>
+    Mistério: ${selecao.misterio}<br>
+    Cor: ${selecao.cor}<br>
+    Nome: ${document.getElementById("nome").value || "Não informado"}<br>
+    Caixa: R$${caixa}<br><br>
+    <b>Total: R$ ${calcular()}</b>
+  `;
+
+  document.getElementById("modal").style.display = "flex";
+}
+
+function fechar(){
+  document.getElementById("modal").style.display = "none";
+}
+
+function confirmar(){
+
+  let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+
+  carrinho.push({
+    id: "PED-" + Date.now(),
+    tipo: selecao.tipo,
+    misterio: selecao.misterio,
+    cor: selecao.cor,
+    nome: document.getElementById("nome").value,
+    total: calcular()
+  });
+
+  localStorage.setItem("carrinho", JSON.stringify(carrinho));
+
+  fechar();
+  alert("Adicionado ao carrinho!");
+
+  selecao = { tipo:'', misterio:'', cor:'' };
+  caixa = 0;
+  document.getElementById("nome").value = "";
+  document.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+  atualizarPreco();
+}
+
+function voltarInicio(){
+  window.location.href="index.html";
+}
+
+</script>
+
+</body>
+</html>

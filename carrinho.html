@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carrinho - Laços Encantus</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #fff, #ffe6f2);
+}
+
+header {
+  background: #fff;
+  padding: 10px;
+  text-align: center;
+  border-bottom: 2px solid gold;
+}
+
+.logo {
+  width: 80px;
+  cursor: pointer;
+}
+
+nav {
+  background: #ff4da6;
+  padding: 10px;
+  display: flex;
+  justify-content: space-around;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.container {
+  padding: 20px;
+  max-width: 600px;
+  margin: auto;
+}
+
+h2 {
+  text-align: center;
+  font-family: 'Great Vibes', cursive;
+  font-size: 34px;
+  color: #d4af37;
+}
+
+.item {
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  margin: 12px 0;
+  border: 1px solid #ffd6e7;
+  position: relative;
+}
+
+.remove {
+  position: absolute;
+  right: 15px;
+  top: 10px;
+  background: #ff4d4d;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  cursor: pointer;
+}
+
+.form {
+  background: white;
+  padding: 15px;
+  border-radius: 12px;
+  margin-top: 15px;
+  border: 1px solid #ffd6e7;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  font-family: 'Poppins', sans-serif;
+}
+
+.frete-info {
+  background: white;
+  border: 1px solid #ffd6e7;
+  border-left: 5px solid gold;
+  padding: 12px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.total {
+  font-size: 22px;
+  font-weight: bold;
+  color: #d4af37;
+  text-align: center;
+  margin-top: 20px;
+}
+
+button {
+  border: none;
+  padding: 15px;
+  width: 100%;
+  margin-top: 15px;
+  font-weight: bold;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.finalizar {
+  background: #25D366;
+  color: white;
+}
+
+.empty {
+  text-align: center;
+  margin-top: 50px;
+  color: #777;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <img src="logo.png" class="logo" onclick="window.location.href='index.html'">
+</header>
+
+<nav>
+  <a href="index.html">Início</a>
+  <a href="terco.html">Montar</a>
+  <a href="carrinho.html">Carrinho</a>
+</nav>
+
+<div class="container">
+
+<h2>Seu Carrinho 🛒</h2>
+
+<div class="frete-info">
+📦 Frete grátis para o centro da cidade.<br>
+Outros bairros R$ 5.<br>
+Demais regiões sob consulta.<br><br>
+⏳ Produção: 15 dias úteis após confirmação
+</div>
+
+<div id="lista"></div>
+
+<div class="form">
+  <b>📍 Dados de entrega</b>
+
+  <input id="nomeCliente" placeholder="Seu nome">
+  <input id="endereco" placeholder="Rua, número, complemento">
+  <input id="bairro" placeholder="Bairro">
+
+  <select id="frete">
+    <option value="0">Centro (Grátis)</option>
+    <option value="5">Outros bairros (+R$5)</option>
+    <option value="15">Outras cidades (+R$15)</option>
+  </select>
+</div>
+
+<div class="total" id="total"></div>
+
+<button class="finalizar" onclick="finalizarWhatsApp()">
+Finalizar no WhatsApp
+</button>
+
+</div>
+
+<script>
+
+let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+
+function gerarID() {
+  return "PED-" + Date.now().toString().slice(-8);
+}
+
+function render() {
+  let lista = document.getElementById("lista");
+  let total = 0;
+
+  lista.innerHTML = "";
+
+  if (carrinho.length === 0) {
+    lista.innerHTML = "<div class='empty'>Seu carrinho está vazio 🛒</div>";
+    document.getElementById("total").innerText = "";
+    return;
+  }
+
+  carrinho.forEach((item, index) => {
+    total += item.total;
+
+    lista.innerHTML += `
+      <div class="item">
+        <button class="remove" onclick="remover(${index})">×</button>
+        <b>Tipo:</b> ${item.tipo}<br>
+        <b>Mistério:</b> ${item.misterio}<br>
+        <b>Cor:</b> ${item.cor}<br>
+        <b>Nome:</b> ${item.nome || "Não informado"}<br>
+        <b>R$ ${item.total}</b>
+      </div>
+    `;
+  });
+
+  document.getElementById("total").innerText = "Total produtos: R$ " + total;
+}
+
+function remover(index) {
+  carrinho.splice(index, 1);
+  localStorage.setItem("carrinho", JSON.stringify(carrinho));
+  render();
+}
+
+/* =========================
+   WHATSAPP CORRIGIDO (FINAL)
+========================= */
+function finalizarWhatsApp() {
+
+  if (carrinho.length === 0) return;
+
+  let id = gerarID();
+
+  let nome = document.getElementById("nomeCliente").value || "Não informado";
+  let endereco = document.getElementById("endereco").value || "Não informado";
+  let bairro = document.getElementById("bairro").value || "Não informado";
+  let frete = Number(document.getElementById("frete").value);
+
+  let total = 0;
+
+  let texto = "PEDIDO CONFIRMADO\n\n";
+  texto += "ID: " + id + "\n";
+  texto += "Data: " + new Date().toLocaleString() + "\n\n";
+  texto += "ITENS:\n\n";
+
+  carrinho.forEach(item => {
+    total += item.total;
+
+    texto +=
+    "- " + item.tipo + "\n" +
+    "  Mistério: " + item.misterio + "\n" +
+    "  Cor: " + item.cor + "\n" +
+    "  Nome: " + (item.nome || "N/A") + "\n" +
+    "  Valor: R$ " + item.total + "\n\n";
+  });
+
+  let totalFinal = total + frete;
+
+  texto += "CLIENTE:\n";
+  texto += "Nome: " + nome + "\n";
+  texto += "Endereço: " + endereco + "\n";
+  texto += "Bairro: " + bairro + "\n\n";
+
+  texto += "Frete: R$ " + frete + "\n";
+  texto += "Prazo: 15 dias úteis\n\n";
+
+  texto += "TOTAL FINAL: R$ " + totalFinal + "\n\n";
+  texto += "Obrigado pela sua compra!";
+
+  window.open(
+    "https://wa.me/5587981739920?text=" + encodeURIComponent(texto),
+    "_blank"
+  );
+
+  // salvar pedido
+  let pedidos = JSON.parse(localStorage.getItem("pedidos")) || [];
+
+  pedidos.push({
+    id,
+    itens: JSON.parse(JSON.stringify(carrinho)),
+    cliente: { nome, endereco, bairro },
+    frete,
+    total: totalFinal,
+    data: new Date().toLocaleString()
+  });
+
+  localStorage.setItem("pedidos", JSON.stringify(pedidos));
+
+  localStorage.removeItem("carrinho");
+
+  carrinho = [];
+  render();
+}
+
+render();
+
+</script>
+
+</body>
+</html>
